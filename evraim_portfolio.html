@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إبراهيم محفوظ مسيحة كامل — بورتفوليو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Tajawal:wght@300;400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #16243f;
+    --navy-deep: #0d1729;
+    --sand: #f6f2e8;
+    --sand-card: #fdfbf6;
+    --teal: #2f8f86;
+    --teal-soft: #d9ece9;
+    --gold: #c2972a;
+    --ink: #26241f;
+    --ink-soft: #5c5a52;
+    --line: #e3dccb;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--sand);
+    color: var(--ink);
+    font-family:'Tajawal', sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{ background: var(--gold); color:#fff; }
+
+  h1,h2,h3, .display{ font-family:'Cairo', sans-serif; }
+  .mono{ font-family:'IBM Plex Mono', monospace; direction:ltr; unicode-bidi: isolate; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* ---------- top nav ---------- */
+  nav{
+    position:fixed; top:0; right:0; left:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 18px 6vw;
+    backdrop-filter: blur(10px);
+    background: rgba(246,242,232,0.82);
+    border-bottom: 1px solid var(--line);
+    transition: padding .3s ease;
+  }
+  nav .brand{ font-family:'Cairo'; font-weight:900; font-size:1.05rem; color:var(--navy); letter-spacing:.5px;}
+  nav .brand span{ color: var(--teal); }
+  nav ul{ list-style:none; display:flex; gap:32px; }
+  nav ul a{ font-size:.92rem; font-weight:500; color:var(--ink-soft); position:relative; padding-bottom:4px;}
+  nav ul a:hover{ color:var(--navy); }
+  nav ul a::after{
+    content:''; position:absolute; bottom:0; right:0; width:0; height:2px;
+    background:var(--gold); transition: width .25s ease;
+  }
+  nav ul a:hover::after{ width:100%; }
+  @media (max-width:720px){ nav ul{ display:none; } }
+
+  /* ---------- hero ---------- */
+  header.hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    position:relative;
+    padding: 110px 6vw 60px;
+    background:
+      radial-gradient(ellipse 60% 50% at 85% 15%, rgba(47,143,134,0.16), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 90%, rgba(194,151,42,0.14), transparent 60%),
+      var(--sand);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 60px;
+    width:100%;
+    align-items:center;
+  }
+  @media (max-width: 900px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:.8rem; font-weight:700; color:var(--teal);
+    background: var(--teal-soft);
+    padding:6px 14px; border-radius:999px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--teal); display:inline-block; animation:pulse 2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.35} }
+
+  .hero h1{
+    font-size: clamp(2.4rem, 5.2vw, 4.3rem);
+    line-height:1.12;
+    font-weight:900;
+    color:var(--navy);
+    margin-bottom:22px;
+  }
+  .hero h1 em{ font-style:normal; color:var(--teal); }
+  .hero p.lead{
+    font-size:1.18rem; color:var(--ink-soft); max-width:560px; line-height:1.9; margin-bottom:34px;
+  }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    padding:14px 30px; border-radius:10px; font-weight:700; font-size:.97rem;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{ background:var(--navy); color:#fff; box-shadow: 0 10px 24px -10px rgba(22,36,63,0.55);}
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 16px 30px -10px rgba(22,36,63,0.6);}
+  .btn-ghost{ border:1.5px solid var(--navy); color:var(--navy); }
+  .btn-ghost:hover{ background:var(--navy); color:#fff; transform:translateY(-3px); }
+
+  /* GPA signature dial */
+  .gpa-wrap{ display:flex; justify-content:center; }
+  .gpa-card{
+    background: var(--sand-card);
+    border:1px solid var(--line);
+    border-radius: 28px;
+    padding: 38px 30px;
+    box-shadow: 0 30px 60px -30px rgba(22,36,63,0.25);
+    text-align:center;
+    width:100%; max-width:340px;
+    position:relative;
+  }
+  .gpa-card .tag{
+    position:absolute; top:-14px; right:24px;
+    background:var(--gold); color:#fff; font-size:.72rem; font-weight:700;
+    padding:5px 12px; border-radius:999px; letter-spacing:.5px;
+  }
+  .dial{ position:relative; width:200px; height:200px; margin:10px auto 18px; }
+  .dial svg{ transform:rotate(-90deg); width:200px; height:200px; }
+  .dial .track{ fill:none; stroke:var(--teal-soft); stroke-width:14; }
+  .dial .progress{
+    fill:none; stroke:var(--teal); stroke-width:14; stroke-linecap:round;
+    stroke-dasharray: 502; stroke-dashoffset: 502;
+    animation: fillDial 1.8s 0.4s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes fillDial{ to{ stroke-dashoffset: 27; } }
+  .dial .num{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .dial .num strong{ font-family:'Cairo'; font-size:2.5rem; font-weight:900; color:var(--navy); }
+  .dial .num small{ font-size:.78rem; color:var(--ink-soft); font-weight:500; }
+  .gpa-card h3{ font-size:1.05rem; color:var(--navy); margin-bottom:4px; }
+  .gpa-card p{ font-size:.88rem; color:var(--ink-soft); }
+
+  /* ---------- section shell ---------- */
+  section{ padding: 110px 6vw; max-width:1180px; margin:0 auto; }
+  .section-head{ margin-bottom:54px; max-width:640px; }
+  .section-head .eyebrow{ margin-bottom:14px; }
+  .section-head h2{ font-size:clamp(1.8rem,3vw,2.5rem); color:var(--navy); font-weight:800; line-height:1.3;}
+  .section-head p{ color:var(--ink-soft); margin-top:14px; font-size:1.05rem; line-height:1.8; }
+
+  /* ---------- about ---------- */
+  .about-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:50px; align-items:start; }
+  @media (max-width:840px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-text p{ color:var(--ink-soft); font-size:1.06rem; line-height:2; margin-bottom:18px; }
+  .stat-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:30px; }
+  .stat{
+    background:var(--sand-card); border:1px solid var(--line); border-radius:16px; padding:22px;
+  }
+  .stat strong{ font-family:'Cairo'; font-size:1.7rem; color:var(--navy); display:block; }
+  .stat span{ font-size:.85rem; color:var(--ink-soft); }
+
+  .lang-list{ display:flex; flex-direction:column; gap:18px; }
+  .lang-item{
+    background:var(--sand-card); border:1px solid var(--line); border-radius:14px; padding:18px 22px;
+  }
+  .lang-item .row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .lang-item .row strong{ color:var(--navy); font-family:'Cairo'; font-weight:700; }
+  .lang-item .row span{ font-size:.8rem; color:var(--teal); font-weight:700; }
+  .bar{ height:7px; background:var(--teal-soft); border-radius:999px; overflow:hidden; }
+  .bar i{ display:block; height:100%; background:var(--teal); border-radius:999px;
+    width:0; animation: growBar 1.4s ease forwards; animation-delay:.2s; }
+  @keyframes growBar{ to{ width: var(--w); } }
+
+  /* ---------- education timeline ---------- */
+  .timeline{ position:relative; padding-right:34px; }
+  .timeline::before{
+    content:''; position:absolute; right:9px; top:6px; bottom:6px; width:2px;
+    background: linear-gradient(var(--teal), var(--line));
+  }
+  .t-item{ position:relative; padding-bottom:46px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:''; position:absolute; right:-30px; top:4px; width:18px; height:18px; border-radius:50%;
+    background:var(--sand); border:3px solid var(--teal);
+  }
+  .t-card{
+    background:var(--sand-card); border:1px solid var(--line); border-radius:18px; padding:28px 30px;
+  }
+  .t-card .meta{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px; }
+  .t-card .meta span{
+    font-size:.78rem; font-weight:700; color:var(--teal); background:var(--teal-soft);
+    padding:4px 12px; border-radius:999px;
+  }
+  .t-card h3{ color:var(--navy); font-size:1.25rem; margin-bottom:6px; }
+  .t-card p{ color:var(--ink-soft); line-height:1.9; }
+
+  /* ---------- skills ---------- */
+  .skills-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:22px; }
+  @media (max-width:860px){ .skills-grid{ grid-template-columns: repeat(2,1fr);} }
+  @media (max-width:560px){ .skills-grid{ grid-template-columns: 1fr;} }
+  .skill-card{
+    background:var(--sand-card); border:1px solid var(--line); border-radius:18px; padding:26px;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .skill-card:hover{ transform:translateY(-6px); box-shadow:0 22px 40px -22px rgba(22,36,63,.35); border-color:var(--teal); }
+  .skill-card .ic{
+    width:46px; height:46px; border-radius:12px; background:var(--navy); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:'Cairo'; font-weight:800; margin-bottom:16px;
+  }
+  .skill-card h4{ color:var(--navy); margin-bottom:8px; font-size:1.05rem; }
+  .skill-card p{ color:var(--ink-soft); font-size:.92rem; line-height:1.7; }
+  .skill-card.interpersonal .ic{ background:var(--gold); }
+
+  /* ---------- courses ---------- */
+  .courses{ display:flex; flex-direction:column; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--sand-card); }
+  .course-row{
+    display:flex; justify-content:space-between; align-items:center; gap:20px;
+    padding:24px 28px; border-bottom:1px solid var(--line);
+  }
+  .course-row:last-child{ border-bottom:none; }
+  .course-row .left{ display:flex; align-items:center; gap:18px; }
+  .course-row .idx{ font-family:'IBM Plex Mono'; color:var(--teal); font-weight:600; font-size:.85rem; }
+  .course-row h4{ color:var(--navy); font-size:1.02rem; margin-bottom:3px; }
+  .course-row p{ color:var(--ink-soft); font-size:.85rem; }
+  .course-row .badge{
+    font-size:.74rem; font-weight:700; color:var(--navy); background:var(--teal-soft); padding:5px 12px; border-radius:999px; white-space:nowrap;
+  }
+
+  /* ---------- contact / footer ---------- */
+  footer{
+    background: var(--navy-deep);
+    color:#eef0ee;
+    padding: 90px 6vw 50px;
+    margin-top:60px;
+  }
+  .footer-grid{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.2fr 1fr; gap:50px; }
+  @media (max-width:780px){ .footer-grid{ grid-template-columns:1fr; } }
+  footer h2{ font-size:clamp(1.8rem,3vw,2.6rem); color:#fff; margin-bottom:16px; }
+  footer p.lead{ color:#b9c2cf; max-width:480px; line-height:1.9; margin-bottom:28px; }
+  .contact-list{ display:flex; flex-direction:column; gap:14px; }
+  .contact-list a{
+    display:flex; align-items:center; gap:14px; color:#dde3ea; font-size:1rem; padding:14px 18px;
+    background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:12px;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .contact-list a:hover{ background:rgba(47,143,134,0.18); transform:translateX(-4px); border-color:var(--teal); }
+  .contact-list .ic{
+    width:38px; height:38px; border-radius:10px; background:var(--teal); display:flex; align-items:center; justify-content:center;
+    font-size:1rem; flex:none;
+  }
+  .copyright{
+    max-width:1180px; margin:70px auto 0; padding-top:24px; border-top:1px solid rgba(255,255,255,0.08);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:#7e8b9a; font-size:.84rem;
+  }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">إبراهيم<span>.</span>محفوظ</div>
+  <ul>
+    <li><a href="#about">عني</a></li>
+    <li><a href="#education">التعليم</a></li>
+    <li><a href="#skills">المهارات</a></li>
+    <li><a href="#courses">الدورات</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">طالب نظم معلومات إدارية — جامعة حلوان</div>
+      <h1>إبراهيم محفوظ مسيحة <em>كامل</em></h1>
+      <p class="lead">
+        طالب في السنة الثالثة بكلية التجارة وإدارة الأعمال — تخصص نظم المعلومات الإدارية (BIS)،
+        بمعدل تراكمي 3.98 من 4.0. شغوف بالبرمجة وتحليل البيانات، وبدور على فرصة تدريب
+        أتعلّم فيها وأطبّق فيها اللي بتعلمته في بيئة عمل حقيقية.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">تواصل معايا</a>
+        <a href="#education" class="btn btn-ghost">شوف مسيرتي الدراسية</a>
+      </div>
+    </div>
+
+    <div class="gpa-wrap">
+      <div class="gpa-card">
+        <span class="tag">تفوّق دراسي</span>
+        <div class="dial">
+          <svg viewBox="0 0 200 200">
+            <circle class="track" cx="100" cy="100" r="80"></circle>
+            <circle class="progress" cx="100" cy="100" r="80"></circle>
+          </svg>
+          <div class="num">
+            <strong>3.98</strong>
+            <small>من 4.0</small>
+          </div>
+        </div>
+        <h3>المعدل التراكمي الحالي</h3>
+        <p>السنة الثانية مكتملة — تقدير ممتاز</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-head reveal">
+    <div class="eyebrow">نبذة عني</div>
+    <h2>دقيق في التفاصيل، شغوف بالتكنولوجيا والبيانات</h2>
+    <p>هدفي إني أبني مسار مهني في عالم التكنولوجيا والأعمال، وأستخدم اللي بتعلمته في البرمجة والتحليل عشان أحل مشاكل حقيقية.</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        أنا طالب بنظم المعلومات الإدارية بكلية التجارة وإدارة الأعمال — جامعة حلوان، باستهدف التخرج سنة 2028.
+        بجمع بين الجانب الإداري والجانب التقني، وده بيخليني أقدر أفهم احتياجات الشركات وأترجمها لحلول برمجية وتحليلية فعلية.
+      </p>
+      <p>
+        بتعلمت أساسيات البرمجة بلغة C++ وبايثون، وبستخدم أدوات مايكروسوفت أوفيس باحترافية، بالإضافة لخبرة متوسطة
+        في أدوبي فوتوشوب. بدور دايمًا على فرص أتدرب فيها وأكتسب خبرة عملية تضيف لمسيرتي.
+      </p>
+      <div class="stat-row">
+        <div class="stat"><strong>3.98</strong><span>المعدل التراكمي</span></div>
+        <div class="stat"><strong>2028</strong><span>سنة التخرج المتوقعة</span></div>
+        <div class="stat"><strong>4</strong><span>لغات يتحدثها</span></div>
+        <div class="stat"><strong>2</strong><span>لغات برمجة</span></div>
+      </div>
+    </div>
+
+    <div class="lang-list reveal">
+      <div class="lang-item">
+        <div class="row"><strong>العربية</strong><span>لغة أم</span></div>
+        <div class="bar"><i style="--w:100%"></i></div>
+      </div>
+      <div class="lang-item">
+        <div class="row"><strong>الإنجليزية</strong><span>متقدم</span></div>
+        <div class="bar"><i style="--w:85%"></i></div>
+      </div>
+      <div class="lang-item">
+        <div class="row"><strong>الألمانية</strong><span>مبتدئ</span></div>
+        <div class="bar"><i style="--w:25%"></i></div>
+      </div>
+      <div class="lang-item">
+        <div class="row"><strong>الإسبانية</strong><span>مبتدئ</span></div>
+        <div class="bar"><i style="--w:25%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head reveal">
+    <div class="eyebrow">المسيرة الدراسية</div>
+    <h2>التعليم الجامعي</h2>
+  </div>
+
+  <div class="timeline reveal">
+    <div class="t-item">
+      <div class="t-card">
+        <div class="meta">
+          <span>2024 — متوقع 2028</span>
+          <span>السنة الثانية مكتملة</span>
+        </div>
+        <h3>بكالوريوس نظم المعلومات الإدارية (BIS)</h3>
+        <p>كلية التجارة وإدارة الأعمال — جامعة حلوان. معدل تراكمي 3.98 من 4.0 (تقدير ممتاز).
+        تخصص بيجمع بين إدارة الأعمال وعلوم الحاسب وتحليل البيانات.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head reveal">
+    <div class="eyebrow">المهارات</div>
+    <h2>مهارات تقنية وشخصية</h2>
+    <p>مزيج من المهارات التقنية اللي بتعلمتها أكاديميًا وبنفسي، والمهارات الشخصية اللي بتطورت من خلال العمل الجماعي.</p>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="ic">C++</div>
+      <h4>البرمجة بلغة C++</h4>
+      <p>أساسيات قوية في المنطق البرمجي وحل المشكلات.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="ic">PY</div>
+      <h4>البرمجة بلغة Python</h4>
+      <p>كتابة أكواد بسيطة وحل تمارين تحليلية ومنطقية.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="ic">MS</div>
+      <h4>Microsoft Office</h4>
+      <p>احتراف في Word وExcel وPowerPoint لإعداد التقارير والعروض.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="ic">Ps</div>
+      <h4>Adobe Photoshop</h4>
+      <p>مستوى متوسط في التصميم والتعديل على الصور.</p>
+    </div>
+    <div class="skill-card reveal">
+      <div class="ic">⚙</div>
+      <h4>حل المشكلات</h4>
+      <p>التفكير المنطقي وتحليل المواقف للوصول لأفضل حل.</p>
+    </div>
+    <div class="skill-card interpersonal reveal">
+      <div class="ic">🤝</div>
+      <h4>العمل الجماعي والتنسيق</h4>
+      <p>تعاون فعّال، تفاوض، تواصل، وتدريب الآخرين.</p>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <div class="section-head reveal">
+    <div class="eyebrow">الدورات التدريبية</div>
+    <h2>دورات ومبادرات أكملتها</h2>
+  </div>
+
+  <div class="courses reveal">
+    <div class="course-row">
+      <div class="left">
+        <span class="idx">01</span>
+        <div>
+          <h4>مبادرة Digital Egypt Cubs (DECI) — المستوى الثاني</h4>
+          <p>وزارة الاتصالات وتكنولوجيا المعلومات</p>
+        </div>
+      </div>
+      <span class="badge">مبادرة حكومية</span>
+    </div>
+    <div class="course-row">
+      <div class="left">
+        <span class="idx">02</span>
+        <div>
+          <h4>أساسيات البرمجة بلغة C++</h4>
+          <p>قناة أسامة الزيرو — يوتيوب</p>
+        </div>
+      </div>
+      <span class="badge">برمجة</span>
+    </div>
+    <div class="course-row">
+      <div class="left">
+        <span class="idx">03</span>
+        <div>
+          <h4>احتراف لغة Python</h4>
+          <p>قناة أسامة الزيرو — يوتيوب</p>
+        </div>
+      </div>
+      <span class="badge">برمجة</span>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="reveal">
+      <h2>يلا نتواصل</h2>
+      <p class="lead">
+        لو في فرصة تدريب أو تعاون تقدر تضيفلي فيها قيمة، يسعدني جدًا أسمع منك.
+        التواصل مفتوح في أي وقت.
+      </p>
+    </div>
+    <div class="contact-list reveal">
+      <a href="tel:01275054502"><span class="ic">📞</span><span class="mono">01275054502</span></a>
+      <a href="mailto:evraim.mahfouz@gmail.com"><span class="ic">✉</span>evraim.mahfouz@gmail.com</a>
+      <a href="#"><span class="ic">📍</span>الرمسيس، القاهرة، مصر</a>
+      <a href="#"><span class="ic">in</span>LinkedIn Account</a>
+    </div>
+  </div>
+  <div class="copyright">
+    <span>© 2026 إبراهيم محفوظ مسيحة كامل</span>
+    <span>طالب نظم معلومات إدارية — جامعة حلوان</span>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  items.forEach(i=>io.observe(i));
+</script>
+
+</body>
+</html>
